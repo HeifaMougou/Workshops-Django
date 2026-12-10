@@ -26,15 +26,15 @@ wheels = [
 ]
 
 [[package]]
-name = "mon-projet-uv"
+name = "monprojetuv"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "django" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "django", specifier = "==5.2.*" }]
+requires-dist = [{ name = "django", specifier = "==5.2.19" }]
 
 [[package]]
 name = "sqlparse"

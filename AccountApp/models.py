@@ -1,26 +1,22 @@
-from django.contrib.auth.models import AbstractUser
-from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
+
 from django.db import models
+from django.contrib.auth.models import AbstractUser
+from django.core.validators import (
+    RegexValidator,
+    MinLengthValidator,
+)
+from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 
-# Téléphone : exactement 8 chiffres
 phone_validator = RegexValidator(
     regex=r'^\d{8}$',
     message="Le numéro de téléphone doit contenir exactement 8 chiffres."
 )
 
-# CIN : exactement 8 chiffres
 national_id_validator = RegexValidator(
     regex=r'^\d{8}$',
     message="Le numéro CIN doit contenir exactement 8 chiffres."
-)
-
-# Licence du médecin : exactement 6 chiffres
-license_validator = RegexValidator(
-    regex=r'^\d{6}$',
-    message="Le numéro de licence doit contenir exactement 6 chiffres."
 )
 
 
@@ -31,11 +27,15 @@ def validate_past_date(value):
         )
 
 
+# Modèle utilisateur personnalisé
 class User(AbstractUser):
-    pass
+
+    class Meta(AbstractUser.Meta):
+        verbose_name_plural = "Users"
 
 
 class Doctor(User):
+
     phone = models.CharField(
         max_length=8,
         validators=[phone_validator]
@@ -44,9 +44,7 @@ class Doctor(User):
     license_number = models.CharField(
         max_length=6,
         unique=True,
-        null=True,
-        blank=True,
-        validators=[license_validator]
+        validators=[MinLengthValidator(6)]
     )
 
     specialties = models.ManyToManyField(
@@ -55,11 +53,12 @@ class Doctor(User):
         blank=True
     )
 
-    def __str__(self):
-        return f"{self.username} - Médecin"
+    class Meta:
+        verbose_name_plural = "Doctors"
 
 
 class Patient(User):
+
     phone = models.CharField(
         max_length=8,
         validators=[phone_validator]
@@ -75,12 +74,16 @@ class Patient(User):
         validators=[national_id_validator]
     )
 
-    def __str__(self):
-        return f"{self.username} - Patient"
+    class Meta:
+        verbose_name_plural = "Patients"
 
 
 class Specialty(models.Model):
+
     name = models.CharField(max_length=100)
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        verbose_name_plural = "Specialities"
