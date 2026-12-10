@@ -37,10 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'accueil.apps.AccueilConfig',
     'AccountApp.apps.AccountappConfig',
     'AppointmentApp.apps.AppointmentappConfig',
 ]
 AUTH_USER_MODEL = 'AccountApp.User'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'accueil:home'
+LOGOUT_REDIRECT_URL = 'accueil:home'
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

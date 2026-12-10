@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cabinet médical{% endblock %}</title>
+  <style>
+    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #182230; }
+    nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #ccd4df; padding-bottom: 1rem; }
+    nav form { margin-left: auto; }
+    a { color: #1458a6; }
+    main { margin-top: 2rem; }
+    .messages { padding: 0; list-style: none; }
+    .messages li { background: #eef5ff; padding: .75rem; margin: .5rem 0; }
+    .errorlist { color: #a40000; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ccd4df; text-align: left; padding: .6rem; }
+    button, input, select, textarea { font: inherit; padding: .45rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'accueil:home' %}">Accueil</a>
+    <a href="/api/">API</a>
+    {% if user.is_authenticated %}
+      {% if user.patient %}
+        <a href="{% url 'accueil:my-appointments' %}">Mes rendez-vous</a>
+        <a href="{% url 'accueil:book-appointment' %}">Prendre rendez-vous</a>
+      {% endif %}
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}<button type="submit">Se déconnecter</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Connexion patient</a>
+    {% endif %}
+  </nav>
+  {% if messages %}
+    <ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

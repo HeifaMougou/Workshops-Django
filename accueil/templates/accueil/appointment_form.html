@@ -1,0 +1,11 @@
+{% extends "accueil/base.html" %}
+{% block title %}Demander un rendez-vous{% endblock %}
+{% block content %}
+<h1>Demander un rendez-vous</h1>
+<p>La demande sera créée avec le statut « En attente ».</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Envoyer la demande</button>
+</form>
+{% endblock %}

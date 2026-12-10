@@ -1,0 +1,19 @@
+{% extends "accueil/base.html" %}
+{% block title %}Accueil | Cabinet médical{% endblock %}
+{% block content %}
+<h1>Gestion des rendez-vous du cabinet</h1>
+<p>Consultez les médecins et leurs spécialités. Les patients connectés peuvent demander un rendez-vous et suivre leur dossier.</p>
+<h2>Spécialités</h2>
+<ul>{% for specialty in specialties %}<li>{{ specialty.name }}</li>{% empty %}<li>Aucune spécialité enregistrée.</li>{% endfor %}</ul>
+<h2>Médecins</h2>
+<table>
+  <thead><tr><th>Médecin</th><th>Spécialités</th></tr></thead>
+  <tbody>
+  {% for doctor in doctors %}
+    <tr><td>{{ doctor.first_name }} {{ doctor.last_name }}</td><td>{% for specialty in doctor.specialties.all %}{{ specialty.name }}{% if not forloop.last %}, {% endif %}{% empty %}Non renseignées{% endfor %}</td></tr>
+  {% empty %}
+    <tr><td colspan="2">Aucun médecin enregistré.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
