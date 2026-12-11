@@ -2,7 +2,7 @@
 {% block title %}Mes rendez-vous{% endblock %}
 {% block content %}
 <h1>Mes rendez-vous</h1>
-<p><a href="{% url 'accueil:book-appointment' %}">Demander un rendez-vous</a></p>
+<p><a href="{% url 'appointments:book-appointment' %}">Demander un rendez-vous</a></p>
 <table>
   <thead><tr><th>Date</th><th>Médecin</th><th>Motif</th><th>Durée</th><th>Statut</th><th>Action</th></tr></thead>
   <tbody>
@@ -15,7 +15,7 @@
       <td>{{ appointment.get_status_display }}</td>
       <td>
         {% if appointment.status != "Cancelled" %}
-        <form method="post" action="{% url 'accueil:cancel-appointment' appointment.id %}">
+        <form method="post" action="{% url 'appointments:cancel-appointment' appointment.id %}">
           {% csrf_token %}<button type="submit">Annuler</button>
         </form>
         {% endif %}

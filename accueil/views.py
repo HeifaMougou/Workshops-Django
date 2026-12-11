@@ -45,7 +45,7 @@ def book_appointment(request):
         appointment.patient = patient
         appointment.save()
         messages.success(request, "Votre demande de rendez-vous est enregistrée.")
-        return redirect("accueil:my-appointments")
+        return redirect("appointments:my-appointments")
 
     return render(request, "accueil/appointment_form.html", {"form": form})
 
@@ -84,4 +84,4 @@ def cancel_appointment(request, appointment_id):
         appointment.status = Status.CANCELLED
         appointment.save(update_fields=("status", "updated_at"))
         messages.success(request, "Le rendez-vous a été annulé.")
-    return redirect("accueil:my-appointments")
+    return redirect("appointments:my-appointments")

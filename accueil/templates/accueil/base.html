@@ -24,8 +24,8 @@
     <a href="/api/">API</a>
     {% if user.is_authenticated %}
       {% if user.patient %}
-        <a href="{% url 'accueil:my-appointments' %}">Mes rendez-vous</a>
-        <a href="{% url 'accueil:book-appointment' %}">Prendre rendez-vous</a>
+        <a href="{% url 'appointments:my-appointments' %}">Mes rendez-vous</a>
+        <a href="{% url 'appointments:book-appointment' %}">Prendre rendez-vous</a>
       {% endif %}
       <form action="{% url 'logout' %}" method="post">
         {% csrf_token %}<button type="submit">Se déconnecter</button>
