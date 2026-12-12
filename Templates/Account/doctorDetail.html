@@ -32,7 +32,7 @@
       <tr><th>Date</th><th>Patient</th><th>Durée</th><th>Statut</th></tr>
     </thead>
     <tbody>
-      {% for appointment in list_app %}
+      {% for appointment in liste_app %}
         <tr>
           <td>{{ appointment.appointment_date|date:"d/m/Y H:i" }}</td>
           <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
@@ -50,3 +50,4 @@
 
 <p><a href="{% url 'accounts:list-doctors' %}">Retour à la liste des médecins</a></p>
 {% endblock %}
+

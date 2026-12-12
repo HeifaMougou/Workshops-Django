@@ -1,0 +1,26 @@
+{% extends "accueil/base.html" %}
+
+{% block title %}Détail du rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Détail du rendez-vous</h1>
+<table>
+  <tbody>
+    <tr><th>Date</th><td>{{ appointment.appointment_date|date:"d/m/Y H:i" }}</td></tr>
+    <tr><th>Médecin</th><td>{{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</td></tr>
+    <tr><th>Patient</th><td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td></tr>
+    <tr><th>Durée</th><td>{{ appointment.duration_minutes }} minutes</td></tr>
+    <tr><th>Statut</th><td>{{ appointment.get_status_display }}</td></tr>
+    <tr><th>Motif</th><td>{{ appointment.reason }}</td></tr>
+    <tr>
+      <th>Ordonnance</th>
+      <td>{% if appointment.prescription %}<a href="{{ appointment.prescription.url }}">Télécharger le PDF</a>{% else %}Aucune ordonnance{% endif %}</td>
+    </tr>
+  </tbody>
+</table>
+{% if patient_id %}
+  <p><a href="{% url 'appointments:patient-appointments' patient_id %}">Retour aux rendez-vous du patient</a></p>
+{% elif appointment.patient_id %}
+  <p><a href="{% url 'appointments:patient-appointments' appointment.patient_id %}">Retour aux rendez-vous du patient</a></p>
+{% endif %}
+{% endblock %}

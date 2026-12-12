@@ -14,7 +14,11 @@ urlpatterns = [
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("api/", include("accueil.api_urls")),
     path("account/", include("AccountApp.urls")),
-    path("appointments/", include("AppointmentApp.urls")),
+    path("rdv/", include("AppointmentApp.urls")),
+    path(
+        "appointments/",
+        include("AppointmentApp.urls", namespace="appointments_legacy"),
+    ),
     path("", include("accueil.urls")),
 ]
 

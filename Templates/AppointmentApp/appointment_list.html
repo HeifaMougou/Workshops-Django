@@ -1,0 +1,29 @@
+{% extends "accueil/base.html" %}
+
+{% block title %}Tous les rendez-vous{% endblock %}
+
+{% block content %}
+<h1>Tous les rendez-vous</h1>
+<nav aria-label="Filtres par statut">
+  <a href="{% url 'appointments:list-by-status' 'en-attente' %}">En attente</a>
+  <a href="{% url 'appointments:list-by-status' 'confirme' %}">Confirmés</a>
+  <a href="{% url 'appointments:list-by-status' 'annule' %}">Annulés</a>
+</nav>
+<table>
+  <thead><tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Durée</th><th>Statut</th><th>Détails</th></tr></thead>
+  <tbody>
+  {% for appointment in appointments %}
+    <tr>
+      <td>{{ appointment.appointment_date|date:"d/m/Y H:i" }}</td>
+      <td>{{ appointment.doctor }}</td>
+      <td>{{ appointment.patient }}</td>
+      <td>{{ appointment.duration_minutes }} min</td>
+      <td>{{ appointment.get_status_display }}</td>
+      <td><a href="{% url 'appointments:detail' appointment.pk %}">Détails</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Aucun rendez-vous.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
